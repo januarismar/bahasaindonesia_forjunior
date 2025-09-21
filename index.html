@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Belajar Bahasa Indonesia • Interaktif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light only">
+  <style>
+    /* Glass & subtle animations */
+    .glass {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .card-pop { transition: transform .15s ease, box-shadow .2s ease; }
+    .card-pop:hover { transform: translateY(-2px); }
+    .flip {
+      transform-style: preserve-3d; transition: transform .4s ease;
+    }
+    .flip.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .tick { animation: pop .3s ease; }
+    @keyframes pop { 0%{transform: scale(.9);} 100%{transform: scale(1);} }
+
+    /* Progress ring */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 350ms ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-50 selection:bg-white/30 selection:text-sky-950" style="background-color:#005b8f; font-family: 'Fredoka', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">
+  <div class="relative">
+    <!-- Decorative cute clouds at top + subtle rainbow behind header -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <!-- Subtle rainbow centered at top -->
+      <svg class="absolute -top-8 left-1/2 -translate-x-1/2 w-[110%] h-40 opacity-60" viewBox="0 0 1200 300" fill="none" aria-hidden="true">
+        <g filter="url(#rbshadow)">
+          <path d="M50 260c130-140 300-210 550-210s420 70 550 210" stroke="#FF4D4D" stroke-width="18" stroke-linecap="round"/>
+          <path d="M80 260c125-135 290-200 520-200s395 65 520 200" stroke="#FF8A00" stroke-width="16" stroke-linecap="round"/>
+          <path d="M110 260c120-130 280-190 490-190s370 60 490 190" stroke="#FFD400" stroke-width="14" stroke-linecap="round"/>
+          <path d="M140 260c115-125 270-180 460-180s345 55 460 180" stroke="#22C55E" stroke-width="12" stroke-linecap="round"/>
+          <path d="M170 260c110-120 260-170 430-170s320 50 430 170" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+          <path d="M200 260c105-115 250-160 400-160s295 45 400 160" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M230 260c100-110 240-150 370-150s270 40 370 150" stroke="#A855F7" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <defs>
+          <filter id="rbshadow" x="0" y="0" width="1200" height="300">
+            <feGaussianBlur stdDeviation="1.5"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Clouds only along the top edge -->
+      <svg class="absolute top-6 left-6 w-40 h-24 opacity-95" viewBox="0 0 200 120" fill="none">
+        <g filter="url(#shadow1)">
+          <path d="M30 80c-12 0-22-10-22-22s10-22 22-22c6 0 11 2 15 6c4-10 14-17 26-17c14 0 26 10 28 23c3-2 7-3 11-3c12 0 22 10 22 22s-10 22-22 22H30z" fill="white"/>
+        </g>
+        <defs>
+          <filter id="shadow1" x="0" y="0" width="200" height="120">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#006a9f" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+      </svg>
+      <svg class="absolute top-10 left-1/2 -translate-x-1/2 w-52 h-28 opacity-95" viewBox="0 0 240 140" fill="none">
+        <g filter="url(#shadow2)">
+          <path d="M40 90c-14 0-26-12-26-26s12-26 26-26c7 0 12 2 17 7c5-12 17-19 30-19c16 0 30 12 32 27c3-2 8-3 12-3c14 0 26 12 26 26s-12 26-26 26H40z" fill="white"/>
+        </g>
+        <defs>
+          <filter id="shadow2" x="0" y="0" width="240" height="140">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#006a9f" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+      </svg>
+      <svg class="absolute top-4 right-8 w-48 h-28 opacity-95" viewBox="0 0 240 140" fill="none">
+        <g filter="url(#shadow3)">
+          <path d="M40 90c-14 0-26-12-26-26s12-26 26-26c7 0 12 2 17 7c5-12 17-19 30-19c16 0 30 12 32 27c3-2 8-3 12-3c14 0 26 12 26 26s-12 26-26 26H40z" fill="white"/>
+        </g>
+        <defs>
+          <filter id="shadow3" x="0" y="0" width="240" height="140">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#006a9f" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 max-w-6xl mx-auto px-6 pt-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center ring-1 ring-white/15">
+            <!-- Book SVG -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-yellow-300">
+              <path d="M5 19a2 2 0 0 1 2-2h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M19 5H7a2 2 0 0 0-2 2v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M7 17a2 2 0 0 0-2 2v0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M19 5v12a2 2 0 0 1-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Belajar Bahasa Indonesia</h1>
+            <p class="text-slate-300/80 text-sm">Konjungsi • Imbuhan • Kata Depan</p>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="flex items-center gap-4">
+          <div class="relative w-12 h-12">
+            <svg class="w-12 h-12" viewBox="0 0 36 36">
+              <path class="text-white/15" stroke="currentColor" stroke-width="3" fill="none" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/>
+              <circle class="progress-ring__circle text-yellow-300" stroke="currentColor" stroke-width="3" fill="transparent" r="16" cx="18" cy="18" stroke-dasharray="100" stroke-dashoffset="100"/>
+            </svg>
+            <div id="progressLabel" class="absolute inset-0 grid place-items-center text-xs font-semibold">0%</div>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-300/80">Kemajuan</p>
+            <p class="font-medium"><span id="scoreCorrect">0</span>/<span id="scoreTotal">0</span> benar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="mt-6 glass rounded-2xl p-2 flex flex-wrap gap-2 text-sm">
+        <button data-tab="materi" class="tab-btn px-4 py-2 rounded-xl bg-white/10 text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-white/20">📘 Materi</button>
+        <button data-tab="flash" class="tab-btn px-4 py-2 rounded-xl hover:bg-white/10 text-white/90 focus:outline-none focus:ring-2 focus:ring-white/20">🃏 Kartu Hafalan</button>
+        <button data-tab="quiz" class="tab-btn px-4 py-2 rounded-xl hover:bg-white/10 text-white/90 focus:outline-none focus:ring-2 focus:ring-white/20">🧠 Pilihan Ganda</button>
+        <button data-tab="imbuhan" class="tab-btn px-4 py-2 rounded-xl hover:bg-white/10 text-white/90 focus:outline-none focus:ring-2 focus:ring-white/20">🧱 Kata Dasar</button>
+        <button data-tab="preposisi" class="tab-btn px-4 py-2 rounded-xl hover:bg-white/10 text-white/90 focus:outline-none focus:ring-2 focus:ring-white/20">📍 Kata Depan</button>
+        <button data-tab="menulis" class="tab-btn px-4 py-2 rounded-xl hover:bg-white/10 text-white/90 focus:outline-none focus:ring-2 focus:ring-white/20">✍️ Menulis</button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-6 pb-16 pt-6">
+      <!-- MATERI -->
+      <section id="materi" class="tab-panel">
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Konjungsi -->
+          <div class="glass rounded-2xl p-6 card-pop">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-fuchsia-400/20 grid place-items-center text-fuchsia-200">
+                <span>🔗</span>
+              </div>
+              <h2 class="font-semibold text-lg">Kata Hubung (Konjungsi) 🔗</h2>
+            </div>
+            <p class="text-slate-200/90 text-sm leading-relaxed">
+              Menghubungkan kata dengan kata, kalimat dengan kalimat, atau paragraf dengan paragraf.
+            </p>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="rounded-xl bg-white/5 p-3">
+                <p class="font-medium text-fuchsia-200">dan</p>
+                <p class="text-slate-200/90">Menghubungkan yang setara. Contoh: Ayah dan Ibu pergi ke pasar.</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-3">
+                <p class="font-medium text-fuchsia-200">atau</p>
+                <p class="text-slate-200/90">Menawarkan pilihan. Contoh: Kamu mau makan nasi atau roti?</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-3">
+                <p class="font-medium text-fuchsia-200">karena</p>
+                <p class="text-slate-200/90">Menjelaskan sebab. Contoh: Rina tidak masuk sekolah karena sakit.</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-3">
+                <p class="font-medium text-fuchsia-200">tetapi</p>
+                <p class="text-slate-200/90">Menjelaskan pertentangan. Contoh: Kakak ingin bermain, tetapi hujan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imbuhan -->
+          <div class="glass rounded-2xl p-6 card-pop">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-violet-400/20 grid place-items-center text-violet-200">
+                <span>🧩</span>
+              </div>
+              <h2 class="font-semibold text-lg">Kata Imbuhan (Afiks) 🧩</h2>
+            </div>
+            <p class="text-slate-200/90 text-sm leading-relaxed">
+              Imbuhan adalah tambahan pada kata dasar yang mengubah makna dan fungsi.
+            </p>
+            <div class="mt-4 rounded-xl bg-white/5 p-4 text-sm">
+              <p class="font-medium text-violet-200 mb-2">Menentukan kata dasar</p>
+              <p class="text-slate-200/90">Hilangkan imbuhannya: ber-, me-, ter-, -an, dll.</p>
+              <ul class="mt-3 space-y-2">
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5">•</span>
+                  <span>bermain → <span class="font-semibold">main</span></span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5">•</span>
+                  <span>membaca → <span class="font-semibold">baca</span></span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5">•</span>
+                  <span>mewarnai → <span class="font-semibold">warna</span></span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5">•</span>
+                  <span>terjatuh → <span class="font-semibold">jatuh</span></span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5">•</span>
+                  <span>makanan → <span class="font-semibold">makan</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kata Depan -->
+          <div class="glass rounded-2xl p-6 card-pop">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-indigo-400/20 grid place-items-center text-indigo-200">
+                <span>📍</span>
+              </div>
+              <h2 class="font-semibold text-lg">Kata Depan (Preposisi) 📍</h2>
+            </div>
+            <p class="text-slate-200/90 text-sm leading-relaxed">
+              Diletakkan di depan kata benda untuk menyatakan tempat, waktu, arah, atau tujuan.
+            </p>
+            <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+              <div class="rounded-xl bg-white/5 p-4">
+                <p class="font-medium text-indigo-200">Tempat</p>
+                <p class="text-slate-200/90">di, ke, dari</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-4">
+                <p class="font-medium text-indigo-200">Waktu</p>
+                <p class="text-slate-200/90">pada</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-4">
+                <p class="font-medium text-indigo-200">Tujuan</p>
+                <p class="text-slate-200/90">untuk, bagi</p>
+              </div>
+              <div class="rounded-xl bg-white/5 p-4">
+                <p class="font-medium text-indigo-200">Aturan</p>
+                <p class="text-slate-200/90">Tulis terpisah dari kata yang diikutinya.</p>
+              </div>
+            </div>
+            <div class="mt-4 rounded-xl bg-white/5 p-4 text-sm space-y-2">
+              <p class="font-medium text-indigo-200 mb-1">Contoh penulisan</p>
+              <p>Salah: <span class="line-through decoration-red-400">dirumah</span> → Benar: <span class="font-semibold">di rumah</span></p>
+              <p>Salah: <span class="line-through decoration-red-400">kesekolah</span> → Benar: <span class="font-semibold">ke sekolah</span></p>
+              <p>Salah: <span class="line-through decoration-red-400">darikampung</span> → Benar: <span class="font-semibold">dari kampung</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Kalimat -->
+        <div class="mt-8 grid md:grid-cols-2 gap-6">
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-semibold mb-3">Kalimat dengan Kata Imbuhan</h3>
+            <ul class="text-sm space-y-2 text-slate-200/90">
+              <li>• Kakak sedang membaca buku cerita.</li>
+              <li>• Adi berlari sangat kencang.</li>
+              <li>• Ibu memasak sup ayam di dapur.</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-semibold mb-3">Kalimat dengan Kata Depan</h3>
+            <ul class="text-sm space-y-2 text-slate-200/90">
+              <li>• Ayah pergi ke kantor.</li>
+              <li>• Buku itu diletakkan di atas meja.</li>
+              <li>• Adik mengambil bola dari kotak mainan.</li>
+              <li>• Hadiah ini untuk adik.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLASHCARDS -->
+      <section id="flash" class="tab-panel hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Flashcard template instances -->
+        </div>
+        <div id="flashContainer" class="grid md:grid-cols-3 gap-6"></div>
+        <div class="mt-6 flex items-center justify-between">
+          <p class="text-sm text-slate-200/90">Ketuk kartu untuk membalik. Coba hafalkan poin utamanya.</p>
+          <button id="shuffleFlash" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-white/20">🔀 Acak Kartu</button>
+        </div>
+      </section>
+
+      <!-- QUIZ PILIHAN GANDA -->
+      <section id="quiz" class="tab-panel hidden">
+        <div class="glass rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-lg">Latihan Pilihan Ganda</h2>
+            <span id="quizCounter" class="text-sm text-slate-300/80">Soal 1 dari 5</span>
+          </div>
+          <p id="quizQuestion" class="mt-3 text-slate-100 font-medium"></p>
+          <div id="quizOptions" class="mt-4 grid gap-3"></div>
+          <div class="mt-4 flex items-center justify-between">
+            <button id="quizPrev" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40 disabled:cursor-not-allowed">⬅️ Sebelumnya</button>
+            <div class="flex items-center gap-3">
+              <button id="quizCheck" class="px-4 py-2 rounded-xl bg-yellow-500 hover:bg-yellow-600 text-sky-900 font-semibold">✅ Cek Jawaban</button>
+              <button id="quizNext" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white">Berikutnya ➡️</button>
+            </div>
+          </div>
+          <div id="quizFeedback" class="mt-4 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- KATA DASAR IMBUHAN -->
+      <section id="imbuhan" class="tab-panel hidden">
+        <div class="glass rounded-2xl p-6">
+          <h2 class="font-semibold text-lg">Tentukan Kata Dasar</h2>
+          <p class="text-sm text-slate-300/90 mt-1">Hilangkan imbuhan untuk menemukan kata dasar.</p>
+          <div class="mt-4 grid md:grid-cols-[1fr,auto] gap-3 items-end">
+            <div>
+              <label class="text-xs text-slate-300/80">Kata berimbuhan</label>
+              <div id="imbuhanWord" class="mt-1 px-4 py-3 rounded-xl bg-white/5 text-white font-medium">membaca</div>
+            </div>
+            <form id="imbuhanForm" class="flex gap-2">
+              <div class="grow">
+                <label for="imbuhanInput" class="text-xs text-slate-300/80">Jawaban (kata dasar)</label>
+                <input id="imbuhanInput" type="text" autocomplete="off" class="w-full mt-1 px-4 py-3 rounded-xl bg-white/10 border border-white/10 outline-none focus:ring-2 focus:ring-fuchsia-300/40 placeholder:text-slate-300/60" placeholder="tulis kata dasar di sini"/>
+              </div>
+              <button class="h-[46px] mt-6 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-600 text-sky-900 font-semibold whitespace-nowrap">✅ Cek</button>
+            </form>
+          </div>
+          <div id="imbuhanFeedback" class="mt-3 text-sm"></div>
+          <div class="mt-4 flex items-center justify-between">
+            <button id="imbuhanSkip" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">⏭️ Lewati</button>
+            <button id="imbuhanNext" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white">Soal Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERBAIKI KATA DEPAN -->
+      <section id="preposisi" class="tab-panel hidden">
+        <div class="glass rounded-2xl p-6">
+          <h2 class="font-semibold text-lg">Perbaiki Penulisan Kata Depan</h2>
+          <p class="text-sm text-slate-300/90 mt-1">Tulis ulang frasa berikut dengan penulisan kata depan yang benar.</p>
+          <div class="mt-4 grid md:grid-cols-[1fr,auto] gap-3 items-end">
+            <div>
+              <label class="text-xs text-slate-300/80">Frasa (salah)</label>
+              <div id="prepWrong" class="mt-1 px-4 py-3 rounded-xl bg-white/5 text-white font-medium">dirumah</div>
+            </div>
+            <form id="prepForm" class="flex gap-2">
+              <div class="grow">
+                <label for="prepInput" class="text-xs text-slate-300/80">Perbaikan</label>
+                <input id="prepInput" type="text" autocomplete="off" class="w-full mt-1 px-4 py-3 rounded-xl bg-white/10 border border-white/10 outline-none focus:ring-2 focus:ring-indigo-300/40 placeholder:text-slate-300/60" placeholder="contoh: di rumah"/>
+              </div>
+              <button class="h-[46px] mt-6 px-4 rounded-xl bg-indigo-500/90 hover:bg-indigo-500 text-white whitespace-nowrap">Cek</button>
+            </form>
+          </div>
+          <div id="prepFeedback" class="mt-3 text-sm"></div>
+          <div class="mt-4 flex items-center justify-between">
+            <button id="prepHint" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white">Beri Petunjuk</button>
+            <button id="prepNext" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white">Soal Berikutnya</button>
+          </div>
+          <div class="mt-6 rounded-xl bg-white/5 p-4 text-sm">
+            <p class="font-medium">Tips</p>
+            <ul class="mt-2 space-y-1 text-slate-200/90">
+              <li>• di, ke, dari ditulis terpisah dari kata benda setelahnya.</li>
+              <li>• pada digunakan untuk waktu: pada pagi hari.</li>
+              <li>• untuk/bagi menyatakan tujuan: hadiah ini untuk adik.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENULIS KALIMAT -->
+      <section id="menulis" class="tab-panel hidden">
+        <div class="glass rounded-2xl p-6">
+          <h2 class="font-semibold text-lg">Latihan Menulis Kalimat</h2>
+          <p class="text-sm text-slate-300/90 mt-1">Tulis kalimat menggunakan syarat yang diberikan, lalu cek sendiri dengan panduan otomatis.</p>
+          <form id="writeForm" class="mt-4 grid md:grid-cols-[1fr,auto] gap-3 items-start">
+            <div>
+              <label for="writeInput" class="text-xs text-slate-300/80">Kalimat kamu</label>
+              <textarea id="writeInput" rows="3" class="w-full mt-1 px-4 py-3 rounded-xl bg-white/10 border border-white/10 outline-none focus:ring-2 focus:ring-violet-300/40 placeholder:text-slate-300/60" placeholder="Contoh: Kakak sedang membaca buku cerita."></textarea>
+              <div class="mt-2 text-xs text-slate-300/80">
+                Syarat: gunakan minimal 1 imbuhan (misalnya ber-, me-, ter-, -an) dan 1 kata depan (di/ke/dari/pada/untuk/bagi).
+              </div>
+            </div>
+            <div class="flex md:flex-col gap-2">
+              <button class="px-4 py-2 rounded-xl bg-violet-500/90 hover:bg-violet-500 text-white">Cek Kalimat</button>
+              <button type="button" id="writeExample" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white">Contoh Acak</button>
+              <button type="button" id="writeClear" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white">Bersihkan</button>
+            </div>
+          </form>
+          <div id="writeFeedback" class="mt-4 text-sm"></div>
+          <div class="mt-6 grid md:grid-cols-2 gap-4">
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="font-medium">Cek Otomatis</p>
+              <ul id="writeChecklist" class="mt-2 space-y-2 text-slate-200/90 text-sm">
+                <li>• Mengandung imbuhan umum (ber-, me-, ter-, -an)</li>
+                <li>• Mengandung kata depan (di/ke/dari/pada/untuk/bagi)</li>
+                <li>• Diawali huruf kapital dan diakhiri tanda baca (., !, ?)</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="font-medium">Contoh Kalimat</p>
+              <ul class="mt-2 space-y-2 text-slate-200/90 text-sm">
+                <li>• Ayah pergi ke kantor.</li>
+                <li>• Adik mengambil bola dari kotak mainan.</li>
+                <li>• Hadiah ini untuk adik.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // State and utility
+    const $ = (sel, parent=document) => parent.querySelector(sel);
+    const $$ = (sel, parent=document) => Array.from(parent.querySelectorAll(sel));
+
+    // TAB HANDLING
+    const tabs = $$('.tab-btn');
+    const panels = $$('.tab-panel');
+    function showTab(name){
+      panels.forEach(p=>p.classList.toggle('hidden', p.id !== name));
+      tabs.forEach(t=>{
+        const active = t.dataset.tab === name;
+        t.classList.toggle('bg-white/10', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('text-white/90', !active);
+      });
+      // focus first focusable
+      const firstInput = panels.find(p=>!p.classList.contains('hidden'))?.querySelector('input,textarea,button');
+      if(firstInput) firstInput.blur();
+    }
+    tabs.forEach(btn=>btn.addEventListener('click', ()=>showTab(btn.dataset.tab)));
+    showTab('materi');
+
+    // PROGRESS
+    const progressCircle = $('.progress-ring__circle');
+    const progressLabel = $('#progressLabel');
+    const scoreCorrectEl = $('#scoreCorrect');
+    const scoreTotalEl = $('#scoreTotal');
+
+    let scoreCorrect = 0;
+    let scoreTotal = 0;
+
+    function updateScore(deltaCorrect=0, deltaTotal=0){
+      scoreCorrect = Math.max(0, scoreCorrect + deltaCorrect);
+      scoreTotal = Math.max(0, scoreTotal + deltaTotal);
+      scoreCorrectEl.textContent = scoreCorrect;
+      scoreTotalEl.textContent = scoreTotal;
+      const pct = scoreTotal ? Math.round((scoreCorrect/scoreTotal)*100) : 0;
+      progressLabel.textContent = pct + '%';
+      const circumference = 2 * Math.PI * 16; // r=16
+      const offset = circumference - (pct/100)*circumference;
+      progressCircle.setAttribute('stroke-dasharray', circumference.toString());
+      progressCircle.setAttribute('stroke-dashoffset', offset.toString());
+    }
+
+    // FLASHCARDS
+    const flashData = [
+      {
+        front: 'Konjungsi: dan, atau, karena, tetapi',
+        back: 'dan: setara • atau: pilihan • karena: sebab • tetapi: pertentangan',
+        color: 'from-fuchsia-500/30 to-rose-500/30'
+      },
+      {
+        front: 'Imbuhan mengubah makna',
+        back: 'Hilangkan ber-, me-, ter-, -an untuk temukan kata dasar',
+        color: 'from-violet-500/30 to-indigo-500/30'
+      },
+      {
+        front: 'Kata depan (preposisi)',
+        back: 'Tempat: di, ke, dari • Waktu: pada • Tujuan: untuk, bagi',
+        color: 'from-indigo-500/30 to-cyan-500/30'
+      },
+      {
+        front: 'Aturan penulisan kata depan',
+        back: 'Ditulis terpisah: di rumah, ke sekolah, dari kampung',
+        color: 'from-emerald-500/30 to-teal-500/30'
+      },
+      {
+        front: 'Contoh imbuhan',
+        back: 'bermain→main • membaca→baca • mewarnai→warna • makanan→makan',
+        color: 'from-amber-500/30 to-orange-500/30'
+      },
+    ];
+    const flashContainer = $('#flashContainer');
+
+    function renderFlash(){
+      flashContainer.innerHTML = '';
+      flashData.forEach((card, idx)=>{
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative h-44 perspective';
+        wrapper.innerHTML = `
+          <div class="flip w-full h-full rounded-2xl glass card-pop cursor-pointer bg-gradient-to-br ${card.color}">
+            <div class="flip-face absolute inset-0 p-5">
+              <div class="text-sm text-slate-100 font-semibold">📚 Kartu ${idx+1}</div>
+              <div class="mt-3 text-slate-100/95">${card.front}</div>
+              <div class="absolute bottom-4 right-5 text-xs text-white/80">Ketuk untuk melihat</div>
+            </div>
+            <div class="flip-face flip-back absolute inset-0 p-5">
+              <div class="text-sm text-slate-100 font-semibold">✅ Ringkas</div>
+              <div class="mt-3 text-slate-100/95">${card.back}</div>
+              <div class="absolute bottom-4 right-5 text-xs text-white/80">Ketuk untuk balik</div>
+            </div>
+          </div>
+        `;
+        const flip = $('.flip', wrapper);
+        flip.addEventListener('click', ()=>flip.classList.toggle('is-flipped'));
+        flashContainer.appendChild(wrapper);
+      });
+    }
+    renderFlash();
+
+    $('#shuffleFlash').addEventListener('click', ()=>{
+      for(let i=flashData.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [flashData[i], flashData[j]] = [flashData[j], flashData[i]];
+      }
+      renderFlash();
+    });
+
+    // QUIZ
+    const quizItems = [
+      {
+        q: 'Pilih konjungsi yang tepat: "Kamu mau makan nasi ___ roti?"',
+        options: ['dan','atau','karena','tetapi'],
+        a: 1, exp: 'atau digunakan untuk menawarkan pilihan.'
+      },
+      {
+        q: 'Manakah kalimat dengan pertentangan?',
+        options: [
+          'Rina belajar dan menulis.',
+          'Rina tidak masuk sekolah karena sakit.',
+          'Kakak ingin bermain, tetapi hujan.',
+          'Ayah pergi ke kantor.'
+        ],
+        a: 2, exp: 'tetapi menyatakan pertentangan.'
+      },
+      {
+        q: 'Konjungsi yang menyatakan sebab adalah...',
+        options: ['dan','atau','karena','tetapi'],
+        a: 2, exp: 'karena menyatakan sebab.'
+      },
+      {
+        q: 'Lengkapi: "Ibu membeli sayur ___ buah di pasar."',
+        options: ['atau','karena','tetapi','dan'],
+        a: 3, exp: 'dan menghubungkan yang setara.'
+      },
+      {
+        q: 'Pilih kalimat yang benar:',
+        options: [
+          'Rina pergi ke sekolah, atau dia di rumah karena hujan.',
+          'Rina pergi ke sekolah, tetapi hujan deras.',
+          'Rina pergi ke sekolah dan karena hujan.',
+          'Rina pergi ke sekolah karena tetapi hujan.'
+        ],
+        a: 1, exp: 'tetapi bisa menghubungkan dua hal yang berlawanan.'
+      },
+    ];
+    let quizIndex = 0;
+    let quizAnswered = Array(quizItems.length).fill(null);
+
+    const quizQ = $('#quizQuestion');
+    const quizOpts = $('#quizOptions');
+    const quizCounter = $('#quizCounter');
+    const quizFeedback = $('#quizFeedback');
+    const btnPrev = $('#quizPrev');
+    const btnNext = $('#quizNext');
+    const btnCheck = $('#quizCheck');
+
+    function renderQuiz(){
+      const item = quizItems[quizIndex];
+      quizQ.textContent = item.q;
+      quizCounter.textContent = `Soal ${quizIndex+1} dari ${quizItems.length}`;
+      quizOpts.innerHTML = '';
+      item.options.forEach((opt, i)=>{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/90';
+        btn.innerHTML = `<span class="mr-2">${String.fromCharCode(65+i)}.</span> ${opt}`;
+        btn.dataset.index = i;
+        btn.addEventListener('click', ()=>{
+          // select
+          $$('.selected', quizOpts).forEach(el=>el.classList.remove('selected','ring-2','ring-fuchsia-300/40','bg-white/10'));
+          btn.classList.add('selected','ring-2','ring-fuchsia-300/40','bg-white/10');
+        });
+        quizOpts.appendChild(btn);
+      });
+      btnPrev.disabled = quizIndex === 0;
+      quizFeedback.innerHTML = '';
+    }
+    renderQuiz();
+
+    btnPrev.addEventListener('click', ()=>{
+      quizIndex = Math.max(0, quizIndex-1);
+      renderQuiz();
+    });
+    btnNext.addEventListener('click', ()=>{
+      quizIndex = Math.min(quizItems.length-1, quizIndex+1);
+      renderQuiz();
+    });
+    btnCheck.addEventListener('click', ()=>{
+      const sel = $('.selected', quizOpts);
+      if(!sel){
+        quizFeedback.innerHTML = `<div class="text-amber-200">Pilih salah satu jawaban dulu ya.</div>`;
+        return;
+      }
+      const chosen = Number(sel.dataset.index);
+      const item = quizItems[quizIndex];
+      const correct = chosen === item.a;
+      // Update score only first time this question checked
+      if(quizAnswered[quizIndex] === null){
+        updateScore(correct ? 1 : 0, 1);
+      } else {
+        // If previously wrong, and now correct on recheck, don't change totals
+      }
+      quizAnswered[quizIndex] = correct;
+      if(correct){
+        sel.classList.add('tick');
+        quizFeedback.innerHTML = `<div class="text-emerald-200">Benar! ${item.exp}</div>`;
+      } else {
+        quizFeedback.innerHTML = `<div class="text-red-200">Belum tepat. ${item.exp}</div>`;
+        // highlight correct
+        const correctBtn = $(`button[data-index="${item.a}"]`, quizOpts);
+        if(correctBtn){
+          correctBtn.classList.add('ring-2','ring-emerald-300/50','bg-emerald-400/10');
+        }
+      }
+    });
+
+    // IMBUHAN: kata dasar
+    const imbuhanItems = [
+      { word: 'membaca', base: 'baca' },
+      { word: 'bermain', base: 'main' },
+      { word: 'mewarnai', base: 'warna' },
+      { word: 'terjatuh', base: 'jatuh' },
+      { word: 'makanan', base: 'makan' },
+      { word: 'bersepeda', base: 'sepeda' },
+      { word: 'mendengar', base: 'dengar' },
+    ];
+    let imbuhanIndex = 0;
+
+    const imbuhanWord = $('#imbuhanWord');
+    const imbuhanForm = $('#imbuhanForm');
+    const imbuhanInput = $('#imbuhanInput');
+    const imbuhanFeedback = $('#imbuhanFeedback');
+    const imbuhanNext = $('#imbuhanNext');
+    const imbuhanSkip = $('#imbuhanSkip');
+
+    function renderImbuhan(){
+      const item = imbuhanItems[imbuhanIndex];
+      imbuhanWord.textContent = item.word;
+      imbuhanInput.value = '';
+      imbuhanFeedback.innerHTML = '';
+      imbuhanInput.focus();
+    }
+    renderImbuhan();
+
+    imbuhanForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const ans = imbuhanInput.value.trim().toLowerCase();
+      const correct = imbuhanItems[imbuhanIndex].base;
+      if(!ans){
+        imbuhanFeedback.innerHTML = `<div class="text-amber-200">Tulis jawabanmu dulu ya.</div>`;
+        return;
+      }
+      if(ans === correct){
+        updateScore(1,1);
+        imbuhanFeedback.innerHTML = `<div class="text-emerald-200">Tepat! Kata dasar dari <b>${imbuhanItems[imbuhanIndex].word}</b> adalah <b>${correct}</b>.</div>`;
+      } else {
+        updateScore(0,1);
+        imbuhanFeedback.innerHTML = `<div class="text-rose-200">Belum tepat. Petunjuk: hilangkan imbuhan seperti ber-, me-, ter-, -an. Jawaban benar: <b>${correct}</b>.</div>`;
+      }
+    });
+
+    imbuhanNext.addEventListener('click', ()=>{
+      imbuhanIndex = (imbuhanIndex + 1) % imbuhanItems.length;
+      renderImbuhan();
+    });
+    imbuhanSkip.addEventListener('click', ()=>{
+      imbuhanIndex = (imbuhanIndex + 1) % imbuhanItems.length;
+      renderImbuhan();
+    });
+
+    // PREPOSISI: perbaiki
+    const prepItems = [
+      { wrong: 'dirumah', right: 'di rumah' },
+      { wrong: 'kesekolah', right: 'ke sekolah' },
+      { wrong: 'darikampung', right: 'dari kampung' },
+      { wrong: 'padasenin', right: 'pada Senin' },
+      { wrong: 'untukadik', right: 'untuk adik' },
+    ];
+    let prepIndex = 0;
+
+    const prepWrong = $('#prepWrong');
+    const prepForm = $('#prepForm');
+    const prepInput = $('#prepInput');
+    const prepFeedback = $('#prepFeedback');
+    const prepNext = $('#prepNext');
+    const prepHint = $('#prepHint');
+
+    function renderPrep(){
+      prepWrong.textContent = prepItems[prepIndex].wrong;
+      prepInput.value = '';
+      prepFeedback.innerHTML = '';
+      prepInput.focus();
+    }
+    renderPrep();
+
+    prepForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const ans = prepInput.value.trim().toLowerCase();
+      const correct = prepItems[prepIndex].right.toLowerCase();
+      if(!ans){
+        prepFeedback.innerHTML = `<div class="text-amber-200">Tulis perbaikannya dulu ya.</div>`;
+        return;
+      }
+      if(ans === correct){
+        updateScore(1,1);
+        prepFeedback.innerHTML = `<div class="text-emerald-200">Bagus! Penulisan yang benar: <b>${prepItems[prepIndex].right}</b>.</div>`;
+      } else {
+        updateScore(0,1);
+        prepFeedback.innerHTML = `<div class="text-rose-200">Belum tepat. Yang benar: <b>${prepItems[prepIndex].right}</b>.</div>`;
+      }
+    });
+
+    prepHint.addEventListener('click', ()=>{
+      const w = prepItems[prepIndex].wrong;
+      // hint: sisipkan spasi setelah kata depan umum jika ada
+      let hint = w;
+      const patterns = ['di','ke','dari','pada','untuk','bagi'];
+      for(const p of patterns){
+        if(w.startsWith(p)){
+          hint = p + ' ' + w.slice(p.length);
+          break;
+        }
+      }
+      prepFeedback.innerHTML = `<div class="text-sky-200">Petunjuk: coba pisahkan kata depan → <b>${hint}</b></div>`;
+    });
+
+    prepNext.addEventListener('click', ()=>{
+      prepIndex = (prepIndex + 1) % prepItems.length;
+      renderPrep();
+    });
+
+    // MENULIS KALIMAT
+    const writeForm = $('#writeForm');
+    const writeInput = $('#writeInput');
+    const writeFeedback = $('#writeFeedback');
+    const writeChecklist = $('#writeChecklist');
+    $('#writeClear').addEventListener('click', ()=>{
+      writeInput.value = '';
+      writeFeedback.innerHTML = '';
+      highlightChecklist({affix:false, prep:false, punct:false});
+    });
+    const examples = [
+      'Kakak sedang membaca buku cerita di kamar.',
+      'Adi berlari ke lapangan pada pagi hari.',
+      'Ibu memasak sayur untuk keluarga di dapur.',
+      'Rina terjatuh di halaman, tetapi tetap semangat.',
+    ];
+    $('#writeExample').addEventListener('click', ()=>{
+      writeInput.value = examples[Math.floor(Math.random()*examples.length)];
+      writeFeedback.innerHTML = '';
+      highlightChecklist({affix:false, prep:false, punct:false});
+    });
+
+    function hasAffix(text){
+      // Rough check for common affixes
+      const patterns = /\b(ber|me|ter)[a-zA-Z]+|\b[a-zA-Z]+(an)\b/gi;
+      return patterns.test(text.normalize('NFC'));
+    }
+    function hasPreposition(text){
+      return /\b(di|ke|dari|pada|untuk|bagi)\b/i.test(text.normalize('NFC'));
+    }
+    function hasPunctAndCapital(text){
+      const t = text.trim();
+      const cap = /^[A-ZÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ]/.test(t);
+      const punct = /[.!?]$/.test(t);
+      return cap && punct;
+    }
+    function highlightChecklist({affix, prep, punct}){
+      const items = $$('#writeChecklist li');
+      items[0].style.color = affix ? '#bbf7d0' : '';
+      items[1].style.color = prep ? '#bbf7d0' : '';
+      items[2].style.color = punct ? '#bbf7d0' : '';
+    }
+
+    writeForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const text = writeInput.value || '';
+      const okAffix = hasAffix(text);
+      const okPrep = hasPreposition(text);
+      const okPunct = hasPunctAndCapital(text);
+      highlightChecklist({affix:okAffix, prep:okPrep, punct:okPunct});
+      if(okAffix && okPrep && okPunct){
+        updateScore(1,1);
+        writeFeedback.innerHTML = `<div class="text-emerald-200">Kalimatmu sudah baik! Semua syarat terpenuhi.</div>`;
+      } else {
+        updateScore(0,1);
+        let tips = [];
+        if(!okAffix) tips.push('coba gunakan kata berimbuhan (misalnya membaca, berlari, terjatuh, makanan).');
+        if(!okPrep) tips.push('tambahkan kata depan seperti di/ke/dari/pada/untuk/bagi.');
+        if(!okPunct) tips.push('awali huruf kapital dan akhiri dengan tanda baca.');
+        writeFeedback.innerHTML = `<div class="text-amber-200">Perbaiki: ${tips.join(' ')}</div>`;
+      }
+    });
+
+    // Initialize totals (0/0)
+    updateScore(0,0);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9826b561a3127ac6',t:'MTc1ODQyNzc4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
